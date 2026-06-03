@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMpowerfit | Personal Training with Emma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --pink: #ED93B1;
+      --pink-light: #F4C0D1;
+      --pink-pale: #fdf0f4;
+      --black: #1a1a1a;
+      --gray: #666;
+      --white: #fff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--black); background: var(--white); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f0e0e8;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--pink-light); display: flex; align-items: center;
+      justify-content: center; font-weight: 500; font-size: 13px; color: var(--pink);
+    }
+    .nav-logo-text { font-size: 18px; font-weight: 500; color: var(--black); }
+    .nav-logo-text span { color: var(--pink); }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a { text-decoration: none; color: var(--black); font-size: 14px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--pink); }
+    .nav-cta {
+      background: var(--pink); color: white; border: none; padding: 10px 22px;
+      border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    section { padding: 96px 48px; }
+
+    /* HERO */
+    #hero {
+      padding-top: 128px; padding-bottom: 96px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 64px; background: var(--white);
+    }
+    .hero-tag {
+      display: inline-block; background: var(--pink-pale); color: var(--pink);
+      font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 58px; line-height: 1.1; font-weight: 600; margin-bottom: 24px; color: var(--black); }
+    .hero-title em { color: var(--pink); font-style: normal; }
+    .hero-sub { font-size: 17px; color: var(--gray); line-height: 1.7; max-width: 440px; margin-bottom: 40px; }
+    .hero-btns { display: flex; gap: 16px; align-items: center; }
+    .btn-primary {
+      background: var(--black); color: white; padding: 14px 32px;
+      border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer;
+      border: none; font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #333; }
+    .btn-secondary {
+      background: none; border: none; color: var(--pink); font-size: 15px;
+      font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      text-decoration: underline; text-underline-offset: 4px;
+    }
+    .hero-right { display: flex; justify-content: center; align-items: center; }
+    .hero-card {
+      background: var(--pink-pale); border-radius: 32px; width: 100%; max-width: 380px;
+      aspect-ratio: 3/4; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+      position: relative; overflow: hidden;
+    }
+    .hero-blob1 { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: var(--pink-light); opacity: 0.5; top: -40px; right: -60px; }
+    .hero-blob2 { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: var(--pink); opacity: 0.15; bottom: 20px; left: -40px; }
+    .hero-card-icon {
+      width: 80px; height: 80px; background: var(--pink-light); border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1; font-size: 28px; font-weight: 500; color: var(--pink);
+    }
+    .hero-card-label { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--black); position: relative; z-index: 1; text-align: center; }
+    .hero-stats { display: flex; gap: 24px; position: relative; z-index: 1; }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--pink); font-weight: 600; }
+    .hero-stat-label { font-size: 11px; color: #555; margin-top: 2px; }
+
+    /* ABOUT */
+    #about { background: var(--black); color: white; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-tag { display: inline-block; background: rgba(237,147,177,0.15); color: var(--pink); font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
+    .about-title { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.2; margin-bottom: 24px; color: white; }
+    .about-title em { color: var(--pink); font-style: normal; }
+    .about-body { font-size: 16px; line-height: 1.8; color: #ccc; margin-bottom: 32px; }
+    .about-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .about-pill { background: rgba(237,147,177,0.12); color: var(--pink-light); border: 1px solid rgba(237,147,177,0.25); padding: 8px 18px; border-radius: 100px; font-size: 13px; }
+    .about-visual { background: #2a2a2a; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+    .about-visual-item { display: flex; align-items: center; gap: 16px; }
+    .about-visual-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+    .about-visual-text { font-size: 15px; color: #ddd; }
+
+    /* SERVICES */
+    #services { background: var(--pink-pale); }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-tag { display: inline-block; background: white; color: var(--pink); font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 20px; border: 1px solid var(--pink-light); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.2; color: var(--black); }
+    .section-title em { color: var(--pink); font-style: normal; }
+    .section-sub { font-size: 15px; color: var(--gray); margin-top: 10px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+    .service-card { background: white; border-radius: 24px; padding: 32px 24px; border: 1px solid #f0e0e8; transition: transform 0.2s, box-shadow 0.2s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(237,147,177,0.15); }
+    .service-card.featured { background: var(--black); color: white; border-color: var(--black); }
+    .service-badge { background: var(--pink); color: white; font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 100px; display: inline-block; margin-bottom: 14px; }
+    .service-freq { font-size: 13px; font-weight: 500; color: var(--pink); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+    .service-price { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 600; line-height: 1; margin-bottom: 4px; color: var(--black); }
+    .service-card.featured .service-price { color: white; }
+    .service-per { font-size: 13px; color: var(--gray); margin-bottom: 16px; }
+    .service-card.featured .service-per { color: #aaa; }
+    .service-pill { display: inline-block; background: var(--pink-pale); color: #b84f7a; font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 100px; margin-bottom: 16px; }
+    .service-card.featured .service-pill { background: rgba(237,147,177,0.18); color: var(--pink); }
+    .service-monthly { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0e0e8; padding-top: 14px; font-size: 13px; color: var(--gray); }
+    .service-card.featured .service-monthly { border-color: #333; color: #aaa; }
+    .service-monthly-val { font-weight: 500; color: var(--black); }
+    .service-card.featured .service-monthly-val { color: white; }
+    .group-box { background: var(--pink-light); border-radius: 24px; padding: 36px; }
+    .group-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 6px; color: var(--black); }
+    .group-sub { font-size: 14px; color: #555; margin-bottom: 28px; }
+    .group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .group-card { border-radius: 16px; padding: 28px 24px; }
+    .group-card.dark { background: var(--black); }
+    .group-card.light { background: white; }
+    .group-card-label { font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: #aaa; margin-bottom: 12px; }
+    .group-card.light .group-card-label { color: var(--gray); }
+    .group-price { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 600; color: var(--pink); line-height: 1; margin-bottom: 4px; }
+    .group-card.light .group-price { color: var(--black); }
+    .group-price-sub { font-size: 13px; color: #aaa; margin-bottom: 10px; }
+    .group-card.light .group-price-sub { color: var(--gray); }
+    .group-note { font-size: 13px; color: #aaa; font-style: italic; }
+    .group-card.light .group-note { color: #666; }
+
+    /* CONTACT */
+    #contact { background: white; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-title { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.2; margin-bottom: 16px; color: var(--black); }
+    .contact-title em { color: var(--pink); font-style: normal; }
+    .contact-sub { font-size: 16px; color: var(--gray); line-height: 1.7; margin-bottom: 40px; }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-info-item { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #444; }
+    .contact-info-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 13px; font-weight: 500; color: #555; }
+    .form-input {
+      padding: 12px 16px; border: 1px solid #e8d0da; border-radius: 12px;
+      font-size: 15px; font-family: 'DM Sans', sans-serif; outline: none;
+      transition: border-color 0.2s; background: var(--pink-pale); color: var(--black);
+    }
+    .form-input:focus { border-color: var(--pink); }
+    textarea.form-input { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--pink); color: white; border: none; padding: 14px 32px;
+      border-radius: 100px; font-size: 15px; font-weight: 500; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; align-self: flex-start;
+    }
+    .form-submit:hover { opacity: 0.85; }
+
+    footer { background: var(--black); color: #888; text-align: center; padding: 32px 48px; font-size: 13px; }
+    footer span { color: var(--pink); }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 64px 24px; }
+      #hero { grid-template-columns: 1fr; padding-top: 100px; gap: 40px; }
+      #about { grid-template-columns: 1fr; gap: 40px; }
+      .hero-title { font-size: 38px; }
+      .about-title { font-size: 32px; }
+      .section-title { font-size: 32px; }
+      .contact-title { font-size: 32px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .group-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">EM</div>
+    <div class="nav-logo-text"><span>EM</span>powerfit</div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a session</button>
+</nav>
+
+<section id="hero">
+  <div class="fade-in">
+    <div class="hero-tag">Personal Training · Group Fitness</div>
+    <h1 class="hero-title">Train with <em>Emma.</em></h1>
+    <p class="hero-sub">Certified Personal Trainer and Group Fitness Specialist helping you build strength, lose weight, and feel your best — on your schedule.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start your journey</button>
+      <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View pricing</button>
+    </div>
+  </div>
+  <div class="hero-right fade-in" style="transition-delay:0.15s">
+    <div class="hero-card">
+      <div class="hero-blob1"></div>
+      <div class="hero-blob2"></div>
+      <div class="hero-card-icon">EM</div>
+      <div class="hero-card-label">Your coach,<br>your champion.</div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">Up to 90 min</div>
+          <div class="hero-stat-label">sessions</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">Flexible</div>
+          <div class="hero-stat-label">scheduling</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">1:1, group</div>
+          <div class="hero-stat-label">&amp; online programs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="fade-in">
+    <div class="about-tag">About me</div>
+    <h2 class="about-title">Fitness that fits <em>your life</em></h2>
+    <p class="about-body">I'm Emma — a certified personal trainer and group fitness specialist passionate about helping people build strength, feel confident, and create lasting healthy habits. I believe fitness should feel empowering, not intimidating, and I meet every client exactly where they are.</p>
+    <div class="about-pills">
+      <span class="about-pill">Certified Personal Trainer</span>
+      <span class="about-pill">Group Fitness Specialist</span>
+      <span class="about-pill">Strength Training</span>
+      <span class="about-pill">Weight Loss</span>
+      <span class="about-pill">Wellness Coaching</span>
+    </div>
+  </div>
+  <div class="about-visual fade-in" style="transition-delay:0.15s">
+    <div class="about-visual-item"><div class="about-visual-dot"></div><div class="about-visual-text">Customized programs built around your goals</div></div>
+    <div class="about-visual-item"><div class="about-visual-dot"></div><div class="about-visual-text">Sessions up to 90 minutes</div></div>
+    <div class="about-visual-item"><div class="about-visual-dot"></div><div class="about-visual-text">1-on-1, group, and online fitness programs</div></div>
+    <div class="about-visual-item"><div class="about-visual-dot"></div><div class="about-visual-text">Flexible scheduling to fit your life</div></div>
+    <div class="about-visual-item"><div class="about-visual-dot"></div><div class="about-visual-text">Beginner-friendly — no experience needed</div></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-header fade-in">
+    <div class="section-tag">Services & Pricing</div>
+    <h2 class="section-title">Choose your <em>path</em></h2>
+    <p class="section-sub">1-on-1 session rates · per person</p>
+  </div>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <div class="service-freq">1× / week</div>
+      <div class="service-price">$40</div>
+      <div class="service-per">per session</div>
+      <div class="service-pill">Starter</div>
+      <div class="service-monthly"><span>Monthly est.</span><span class="service-monthly-val">~$160 / mo</span></div>
+    </div>
+    <div class="service-card featured">
+      <div class="service-badge">Popular</div>
+      <div class="service-freq">2× / week</div>
+      <div class="service-price">$35</div>
+      <div class="service-per">per session</div>
+      <div class="service-pill">Save $5 / session</div>
+      <div class="service-monthly"><span>Monthly est.</span><span class="service-monthly-val">~$280 / mo</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-freq">3× / week</div>
+      <div class="service-price">$30</div>
+      <div class="service-per">per session</div>
+      <div class="service-pill">Best value</div>
+      <div class="service-monthly"><span>Monthly est.</span><span class="service-monthly-val">~$360 / mo</span></div>
+    </div>
+  </div>
+  <div class="group-box fade-in">
+    <h3 class="group-title">✦ Group Rates</h3>
+    <p class="group-sub">Groups of 3 or more · 3–5 people per session</p>
+    <div class="group-grid">
+      <div class="group-card dark">
+        <div class="group-card-label">Committed — 2× or 3× / week</div>
+        <div class="group-price">$20</div>
+        <div class="group-price-sub">per person / per session</div>
+        <div class="group-note">Regular weekly schedule required</div>
+      </div>
+      <div class="group-card light">
+        <div class="group-card-label">Drop-in rate</div>
+        <div class="group-price">$25</div>
+        <div class="group-price-sub">per person / per session</div>
+        <div class="group-note">No commitment — join any group session</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="fade-in">
+    <h2 class="contact-title">Ready to feel <em>empowered?</em></h2>
+    <p class="contact-sub">Reach out to get started or ask any questions. I'd love to hear about your goals and find the right plan for you.</p>
+    <div class="contact-info">
+      <div class="contact-info-item"><div class="contact-info-dot"></div>emmawakley0110@gmail.com</div>
+      <div class="contact-info-item"><div class="contact-info-dot"></div>517-732-1969</div>
+      <div class="contact-info-item"><div class="contact-info-dot"></div>Sessions up to 90 min · Flexible scheduling</div>
+    </div>
+  </div>
+  <div class="contact-form fade-in" style="transition-delay:0.15s">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">First name</label><input class="form-input" type="text" placeholder="Jane" /></div>
+      <div class="form-group"><label class="form-label">Last name</label><input class="form-input" type="text" placeholder="Smith" /></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="jane@email.com" /></div>
+    <div class="form-group"><label class="form-label">What are your goals?</label><textarea class="form-input" placeholder="Tell me a bit about yourself and what you're hoping to achieve..."></textarea></div>
+    <button class="form-submit">Send message</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>EM</span>powerfit · emmawakley0110@gmail.com · 517-732-1969</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
